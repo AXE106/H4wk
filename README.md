@@ -28,7 +28,7 @@ HAWK OPS 是一个 Web 版远程运维平台，通过真实 SSH 连接管理多�
 # 1. 准备配置：复制模板并替换所有 CHANGE_ME 占位符
 cp .env.example .env
 
-# 2. 启动数据库（Docker Compose）
+# 2. 启动数据库（Docker Compose 会自动创建 remote_ops 库）
 docker compose -f deploy/docker-compose.yml up -d
 
 # 3. 启动后端：http://localhost:8080
@@ -36,6 +36,12 @@ cd backend && mvn spring-boot:run
 
 # 4. 启动前端：http://localhost:5173（/api、/ws 已代理到后端）
 cd frontend && npm install && npm run dev
+```
+
+若不使用 Docker Compose、自行安装 MySQL 8.4，需**提前建好数据库**（Flyway 只建表、不建库）：
+
+```sql
+CREATE DATABASE remote_ops CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 首次启动 Flyway 会自动建表并创建管理员 `admin`，密码取自 `.env` 中的 `ADMIN_PASSWORD`。
