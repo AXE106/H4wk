@@ -2,11 +2,9 @@
 
 *基于 SSH 的模块化多主机远程运维控制台：主机资产、Web 终端、资源监控、批量任务与告警，尽在一个工作台。*
 
-> 本项目仅用于经过授权的远程主机运维管理。
-
 ## 基本介绍
 
-HAWK OPS 是一个 Web 版远程运维平台，通过真实 SSH 连接管理多台主机。前端为 Vue 3 + Vite + TypeScript，后端为 Spring Boot 4 + JDK 21，数据库使用 MySQL 8.4（Flyway 自动建表）。
+HAWK OPS 是一个 Web 版远程运维平台，通过真实 SSH 连接管理多台主机。前端为 Vue 3 + Vite + TypeScript，后端为 Spring Boot 4 + JDK 21，数据库使用 MySQL 8.4。
 
 主要功能：主机与分组管理、SSH 凭据加密存储、WebSocket 交互终端、资源监控、进程与服务管理、SFTP 文件管理、多主机批量任务、任务模板、阈值告警与操作审计。登录后进入多区域工作台，支持主机工作区隔离、分屏、收藏与最近访问。
 
@@ -23,7 +21,6 @@ HAWK OPS 是一个 Web 版远程运维平台，通过真实 SSH 连接管理多�
 - JDK 21、Maven 3.9+
 - Node.js 20 LTS+
 - MySQL 8.4（或使用仓库自带的 Docker Compose）
-- 现代浏览器
 
 ## 启动步骤
 
