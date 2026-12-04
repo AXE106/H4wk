@@ -1,113 +1,115 @@
 # HAWK OPS
 
-*基于 SSH 的模块化多主机远程运维控制台：主机资产、Web 终端、资源监控、批量任务与告警，尽在一个工作台。*
+**[English](README.md) | [简体中文](README.zh-CN.md)**
 
-## 基本介绍
+*A modular multi-host remote operations console built on SSH: host assets, web terminal, resource monitoring, batch tasks, and alerts — all in one workbench.*
 
-HAWK OPS 是一个 Web 版远程运维平台，通过真实 SSH 连接管理多台主机。前端为 Vue 3 + Vite + TypeScript，后端为 Spring Boot 4 + JDK 21，数据库使用 MySQL 8.4。
+## Overview
 
-主要功能：主机与分组管理、SSH 凭据加密存储、WebSocket 交互终端、资源监控、进程与服务管理、SFTP 文件管理、多主机批量任务、任务模板、阈值告警与操作审计。登录后进入多区域工作台，支持主机工作区隔离、分屏、收藏与最近访问。
+HAWK OPS is a web-based remote operations platform that manages multiple hosts over real SSH connections. The frontend is built with Vue 3 + Vite + TypeScript, the backend runs on Spring Boot 4 + JDK 21, and data is stored in MySQL 8.4.
 
-**工作台**
+Key features: host and group management, encrypted SSH credential storage, WebSocket interactive terminal, resource monitoring, process and service management, SFTP file management, multi-host batch tasks, task templates, threshold alerts, and operation auditing. After signing in, you enter a multi-area workbench that supports isolated host workspaces, split panes, favorites, and recent visits.
 
-![HAWK OPS 工作台](workbench.png)
+**Workbench**
 
-**概览（Dashboard）**
+![HAWK OPS Workbench](workbench.png)
 
-![HAWK OPS 概览仪表盘](dashboard.png)
+**Dashboard**
 
-## 环境要求
+![HAWK OPS Dashboard](dashboard.png)
 
-- JDK 21、Maven 3.9+
+## Requirements
+
+- JDK 21, Maven 3.9+
 - Node.js 20 LTS+
-- MySQL 8.4（或使用仓库自带的 Docker Compose）
+- MySQL 8.4 (or the bundled Docker Compose setup)
 
-## 启动步骤
+## Getting started
 
 ```bash
-# 1. 准备配置：复制模板并替换所有 CHANGE_ME 占位符
+# 1. Prepare configuration: copy the template and replace every CHANGE_ME placeholder
 cp .env.example .env
 
-# 2. 启动数据库（Docker Compose 会自动创建 remote_ops 库）
+# 2. Start the database (Docker Compose creates the remote_ops database automatically)
 docker compose -f deploy/docker-compose.yml up -d
 
-# 3. 启动后端：http://localhost:8080
+# 3. Start the backend: http://localhost:8080
 cd backend && mvn spring-boot:run
 
-# 4. 启动前端：http://localhost:5173（/api、/ws 已代理到后端）
+# 4. Start the frontend: http://localhost:5173 (/api and /ws are proxied to the backend)
 cd frontend && npm install && npm run dev
 ```
 
-若不使用 Docker Compose、自行安装 MySQL 8.4，需**提前建好数据库**（Flyway 只建表、不建库）：
+If you are not using Docker Compose and install MySQL 8.4 yourself, **create the database in advance** (Flyway only creates tables, not the database):
 
 ```sql
 CREATE DATABASE remote_ops CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-首次启动 Flyway 会自动建表并创建管理员 `admin`，密码取自 `.env` 中的 `ADMIN_PASSWORD`。
+On first startup, Flyway creates the schema and the `admin` account; the password is taken from `ADMIN_PASSWORD` in `.env`.
 
-## 杂项
+## Misc
 
 <details>
-<summary>环境变量</summary>
+<summary>Environment variables</summary>
 
-复制 `.env.example` 为 `.env` 并替换所有 `CHANGE_ME`；真实 `.env` 不得提交或上传。
+Copy `.env.example` to `.env` and replace every `CHANGE_ME`; a real `.env` must never be committed or uploaded.
 
-| 变量 | 默认值 | 说明 |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` | 本地 MySQL；密码必填 | 数据库连接 |
-| `JWT_SECRET` | 必填 | 用 `openssl rand -base64 48` 生成 |
-| `JWT_EXPIRATION_MS` | `86400000` | Token 有效期（毫秒） |
-| `CREDENTIAL_ENCRYPTION_KEY` | 必填 | AES-256 密钥（Base64，解码后 32 字节） |
-| `ADMIN_PASSWORD` | 必填 | 初始管理员密码 |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,...` | 允许的前端来源 |
-| `SSH_CONNECT_TIMEOUT_MS` / `SSH_AUTH_TIMEOUT_MS` | `10000` / `15000` | 连接 / 认证超时 |
-| `SSH_SESSION_IDLE_TIMEOUT_MS` | `1800000` | 会话空闲超时 |
-| `TASK_CORE_POOL_SIZE` / `TASK_MAX_POOL_SIZE` / `TASK_QUEUE_CAPACITY` | `4` / `8` / `50` | 任务线程池 |
-| `ALERT_AUTO_COLLECT` / `ALERT_COLLECT_INTERVAL_MS` | `true` / `120000` | 指标自动采集 |
-| `MYSQL_ROOT_PASSWORD` | 必填 | MySQL 容器密码 |
+| `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` | Local MySQL; password required | Database connection |
+| `JWT_SECRET` | Required | Generate with `openssl rand -base64 48` |
+| `JWT_EXPIRATION_MS` | `86400000` | Token lifetime (milliseconds) |
+| `CREDENTIAL_ENCRYPTION_KEY` | Required | AES-256 key (Base64, exactly 32 bytes after decoding) |
+| `ADMIN_PASSWORD` | Required | Initial administrator password |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,...` | Allowed frontend origins |
+| `SSH_CONNECT_TIMEOUT_MS` / `SSH_AUTH_TIMEOUT_MS` | `10000` / `15000` | Connect / authentication timeout |
+| `SSH_SESSION_IDLE_TIMEOUT_MS` | `1800000` | Session idle timeout |
+| `TASK_CORE_POOL_SIZE` / `TASK_MAX_POOL_SIZE` / `TASK_QUEUE_CAPACITY` | `4` / `8` / `50` | Task thread pool |
+| `ALERT_AUTO_COLLECT` / `ALERT_COLLECT_INTERVAL_MS` | `true` / `120000` | Automatic metric collection |
+| `MYSQL_ROOT_PASSWORD` | Required | MySQL container password |
 
-更换 `CREDENTIAL_ENCRYPTION_KEY` 后，已保存的凭据将无法解密，需先迁移旧密文。
+After changing `CREDENTIAL_ENCRYPTION_KEY`, previously saved credentials can no longer be decrypted; migrate the old ciphertext first.
 </details>
 
 <details>
-<summary>打包与部署</summary>
+<summary>Build and deployment</summary>
 
 ```bash
-cd frontend && npm ci && npm run build   # 产物 frontend/dist/
-cd backend && mvn clean package          # 产物 backend/target/
+cd frontend && npm ci && npm run build   # output in frontend/dist/
+cd backend && mvn clean package          # output in backend/target/
 ```
 
-`frontend/dist/` 可由 Nginx 静态托管，配置见 `deploy/nginx/`。发布包不得包含 `node_modules/`、`frontend/dist/`、`backend/target/`、`.env` 与 `*.local` 文件；`.gitignore` 已按此配置。
+`frontend/dist/` can be served statically by Nginx; see `deploy/nginx/` for the configuration. Release packages must not contain `node_modules/`, `frontend/dist/`, `backend/target/`, `.env`, or `*.local` files; `.gitignore` is already configured accordingly.
 </details>
 
 <details>
-<summary>目录结构</summary>
+<summary>Project layout</summary>
 
 ```text
 remote-ops-console/
-├── backend/     # Spring Boot 4 后端：auth / host / credential / ssh / monitor / task / alert / audit
-├── frontend/    # Vue 3 前端：views / layouts / components / config / api / stores / i18n
-├── deploy/      # MySQL Compose 与 Nginx 配置
-├── docs/        # 安装 / 架构 / API / 数据库 / 工作台 / 视觉设计系统
-└── .env.example # 配置模板（真实 .env 禁止提交）
+├── backend/     # Spring Boot 4 backend: auth / host / credential / ssh / monitor / task / alert / audit
+├── frontend/    # Vue 3 frontend: views / layouts / components / config / api / stores / i18n
+├── deploy/      # MySQL Compose and Nginx configuration
+├── docs/        # installation / architecture / API / database / workbench / visual design system
+└── .env.example # Configuration template (a real .env must never be committed)
 ```
 </details>
 
 <details>
-<summary>已知限制</summary>
+<summary>Known limitations</summary>
 
-- Token 黑名单为内存实现，多实例部署需改用 Redis 等共享缓存。
-- PTY 尺寸在会话创建时确定，运行期 resize 不发送 SSH window-change 请求。
-- 任务取消仅对排队中的任务生效；已执行的远端命令无法中断。
-- 任务结果上限 200KB，超出截断；任务历史暂无自动归档。
-- 无公开注册接口，用户由管理员创建，符合 RBAC 要求。
+- The token blacklist is in-memory; multi-instance deployments must switch to a shared cache such as Redis.
+- The PTY size is fixed when a session is created; runtime resizes do not send SSH window-change requests.
+- Task cancellation only affects queued tasks; remote commands already executing cannot be interrupted.
+- Task results are capped at 200KB and truncated beyond that; task history is not archived automatically yet.
+- There is no public registration endpoint; users are created by administrators, in line with RBAC requirements.
 </details>
 
 <details>
-<summary>文档与安全</summary>
+<summary>Docs and security</summary>
 
-- [安装说明](docs/installation.md) · [架构](docs/architecture.md) · [API](docs/api.md) · [数据库](docs/database.md)
-- [工作台设计](docs/HAWK-OPS-WORKBENCH-REDESIGN.md) · [视觉设计系统](docs/VISUAL_DESIGN_SYSTEM.md)
-- 生产部署必须替换 `JWT_SECRET`、`DB_PASSWORD`、`ADMIN_PASSWORD`、`CREDENTIAL_ENCRYPTION_KEY`，并通过 HTTPS 访问。如曾误提交 `.env`，请立即轮换全部密钥与密码。
+- [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Database](docs/database.md)
+- [Workbench design](docs/HAWK-OPS-WORKBENCH-REDESIGN.md) · [Visual design system](docs/VISUAL_DESIGN_SYSTEM.md)
+- Production deployments must replace `JWT_SECRET`, `DB_PASSWORD`, `ADMIN_PASSWORD`, and `CREDENTIAL_ENCRYPTION_KEY`, and must be served over HTTPS. If `.env` was ever committed by mistake, rotate all keys and passwords immediately.
 </details>
