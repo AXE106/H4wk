@@ -1,0 +1,40 @@
+# ===== 依赖（绝不进入发布包与版本控制） =====
+node_modules/
+frontend/node_modules/
+**/node_modules/
+
+# ===== 构建产物 =====
+frontend/dist/
+backend/target/
+*.jar
+*.war
+
+# ===== 敏感配置：仅提交 .env.example =====
+.env
+.env.local
+.env.*.local
+!.env.example
+frontend/.env
+frontend/.env.local
+frontend/.env.*
+!frontend/.env.example
+
+# ===== 日志与临时文件 =====
+*.log
+*.tmp
+*.swp
+*.bak
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== 本地工具目录 =====
+.monkeycode/
+.ohmyagent/
+
+# Local AI-agent notes and project memory
+.workbuddy/

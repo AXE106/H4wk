@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Modular multi-host remote operations console built on SSH" />
+    <title>HAWK OPS · Remote Operations Console</title>
+    <script>
+      // 在样式加载前确定主题与语言，避免亮色模式首屏闪现暗色
+      try {
+        var mode = localStorage.getItem('ops_theme') === 'light' ? 'light' : 'dark'
+        document.documentElement.classList.toggle('dark', mode === 'dark')
+        document.documentElement.dataset.theme = mode
+        document.documentElement.lang = localStorage.getItem('hawk_ops_locale') === 'zh-CN' ? 'zh-CN' : 'en'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
