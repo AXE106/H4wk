@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HAWK OPS — 模块化多主机远程运维控制台
 
 基于 SSH 协议的 Web 远程运维管理平台（界面为中文，技术栈：Spring Boot 4 + MySQL 8.4 / Vue 3 + Vite + TypeScript）。
@@ -176,3 +177,7 @@ java -jar target/*.jar
 - 任务执行结果上限 200KB，超出部分截断；任务历史目前无自动归档清理。
 - 公开注册接口未提供，用户由管理员在「用户管理」中创建，符合 RBAC 安全要求。
 - 生产部署必须替换 `JWT_SECRET`、`DB_PASSWORD`、`ADMIN_PASSWORD`、`CREDENTIAL_ENCRYPTION_KEY`，并通过 HTTPS 访问。
+=======
+# H4wk
+HAWK OPS: A remote O&amp;M platform integrating host management, web terminal, and batch tasks by ssh.
+>>>>>>> 8e96b3845a6777e4017b24a8fdd81c9d670dafac
